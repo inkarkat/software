@@ -54,7 +54,7 @@ getInstalledPipxPackages()
 	local packageModules="$(parsePipxPackageModules "$packageSpec")"
 	installedPipxPackageModules["$packageName"]="$packageModules"
 	${DEBUG:+debuglog --module pipx "Found installed ${packageName} (${packageSpec})${packageModules:+ with dependencies }${packageModules}"}
-    done < <(pipx-list-packages --both-package-name-and-spec --global 2>/dev/null; printf %d "$?")
+    done < <(${SUDO/sudo/sudoWithUnixhome}${SUDO:+ }pipx-list-packages --both-package-name-and-spec --global 2>/dev/null; printf %d "$?")
     [ $exitStatus -eq 0 ] && isInstalledPipxPackagesAvailable=t
 }
 

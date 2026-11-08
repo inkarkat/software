@@ -25,7 +25,7 @@ hasPipxInject()
     fi
 
     if [ -z "${installedPipxInjectPackages["$mainPackageName"]+t}" ]; then
-	installedPipxInjectPackages["$mainPackageName"]="$(pipx-list-injected --global --package-spec "$mainPackageName" 2>/dev/null)"
+	installedPipxInjectPackages["$mainPackageName"]="$(${SUDO/sudo/sudoWithUnixhome}${SUDO:+ }pipx-list-injected --global --package-spec "$mainPackageName" 2>/dev/null)"
 	${DEBUG:+debuglog --module pipx-inject "Found injected ${installedPipxInjectPackages["$mainPackageName"]//$'\n'/ } for ${mainPackageName}"}
     fi
     {
