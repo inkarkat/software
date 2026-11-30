@@ -59,11 +59,16 @@ else
     fi
 
     commit=''; tagGlob=''
+    typeset -a setVersionTagPatternCommand=()
     if [ -n "$branch" ]; then
 	if [[ "$branch" =~ ^[[:xdigit:]]{6,}$ ]]; then
 	    # git clone (2.40.0) cannot directly checkout a commit hash: "fatal: Remote branch edbbb7a not found in upstream upstream"
 	    commit="$branch"
 	    branch=''
+	elif [[ "$branch" =~ ^(v)?latest-version$ ]]; then
+	    tagGlob="${BASH_REMATCH[1]}+([0-9])*(.+([0-9]))"
+	    branch=''
+	    setVersionTagPatternCommand=(git set-versiontagpattern "$tagGlob")
 	elif isglob "$branch"; then
 	    tagGlob="$branch"
 	    branch=''
@@ -82,6 +87,8 @@ else
 	    printf >&2 "Warning: No tag matching '%s' found; staying on the default branch %s.\\n" "$tagGlob" "$(git brname)"
 	fi
     fi
+
+    "${setVersionTagPatternCommand[@]}"
 fi
 
 : ${SUDO:=sudo}; [ $EUID -eq 0 ] && SUDO=''
