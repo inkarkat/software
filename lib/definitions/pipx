@@ -2,9 +2,10 @@
 # version 1.5 for the --global installation option (cp.
 # https://github.com/pypa/pipx/issues/754)
 # That's only the case for Ubuntu 24.10; prior to that, we need to install it
-# via pip.
+# via pip. Use a self-managed pipx to avoid conflicts (of dependency packages
+# like packaging) with distro packages.
 require:'Ubuntu -24.04' \
-    pip3:pipx python3-venv \
+    custompre:'& --check':pipx/install-pipx.sh python3-venv \
     # pipx Python 3 package manager
 require:'Ubuntu 24.10+' \
     pipx \
