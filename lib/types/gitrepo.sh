@@ -31,7 +31,7 @@ parseGitrepo()
     fi
 
     local name="${gitrepoRecord%%:*}"
-    local remainder="${gitrepoRecord#${name}:}"
+    local remainder="${gitrepoRecord#"$name":}"
 
     [[ "$name" =~ ^/ ]] \
 	&& local location="$name" \
