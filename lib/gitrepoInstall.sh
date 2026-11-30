@@ -75,7 +75,7 @@ else
     if [ -n "$commit" ]; then
 	git checkout "$commit" || exit 3
     elif [ -n "$tagGlob" ]; then
-	latestTag="$(git taglist --list "$tagGlob" | tail -n 1)"
+	latestTag="$(git latesttag --match "$tagGlob")"
 	if [ -n "$latestTag" ]; then
 	    git checkout "$latestTag" || exit 3
 	else
