@@ -27,7 +27,7 @@ while IFS=$'\n' read -r updateSoftwareCommand
 do
     SUDO=exit99 "$updateSoftwareCommand" --check --print-definitions --quiet "$@" <&3 \
 	| prefix -- '- ' \
-	| outputAndPrintf '%s has updates:\n' "$(basename -- "$updateSoftwareCommand")" \
+	| inputAndPrintf '%s has updates:\n' "$(basename -- "$updateSoftwareCommand")" \
 	    && status=0 || : ${status:=$?}
 done < <(pathglob 'update-*-software')
 exit ${status:-99}
