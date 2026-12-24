@@ -45,7 +45,7 @@ if hasPipx; then
     for packageName in pipx argcomplete filelock
     do
 	[ "$packageName" = pipx ] \
-	    && what='itself' \
+	    && what='itself:' \
 	    || what='dependency'
 	pip3-updates-available --no-ignore "$packageName" \
 	    && printf 'Unignored pipx %s %s.\n' "$what" "$packageName"
